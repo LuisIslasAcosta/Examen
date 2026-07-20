@@ -104,7 +104,7 @@ examen/
 
 ```bash
 # 1. Clonar repositorio
-git clone git@github.com:LuisIslasAcosta/Examen.git
+git clone https://github.com/LuisIslasAcosta/Examen.git
 cd examen
 
 # 2. Instalar dependencias
