@@ -1,0 +1,272 @@
+.realtime-monitoring {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  color: #1a1a2e;
+  margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+  color: #666;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.tracking-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.tracking-badge.active {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.tracking-badge.inactive {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.monitoring-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.device-selector {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.device-selector h3 {
+  margin: 0 0 1rem 0;
+  color: #1a1a2e;
+  font-size: 1.1rem;
+}
+
+.device-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.device-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.device-btn:hover {
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+.device-btn.selected {
+  background: #4a90e2;
+  color: white;
+  border-color: #4a90e2;
+}
+
+.live-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.live-stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  transition: transform 0.3s;
+}
+
+.live-stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.live-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-stat-card.heart-rate .live-icon {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.live-stat-card.steps .live-icon {
+  background: #e3f2fd;
+  color: #2196f3;
+}
+
+.live-stat-card.calories .live-icon {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.live-stat-card.distance .live-icon {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.live-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.live-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1a1a2e;
+  line-height: 1;
+}
+
+.live-label {
+  font-size: 0.875rem;
+  color: #999;
+  margin-top: 0.25rem;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #666;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f0f0f0;
+  width: 100%;
+  justify-content: center;
+}
+
+.heart-rate-chart {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.heart-rate-chart h3 {
+  margin: 0 0 1.5rem 0;
+  color: #1a1a2e;
+  font-size: 1.1rem;
+}
+
+.chart-container {
+  min-height: 300px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  width: 100%;
+  height: 250px;
+  gap: 0.5rem;
+}
+
+.chart-bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 40px;
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 0.5rem;
+  transition: all 0.3s;
+  min-height: 20px;
+}
+
+.bar-value {
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.bar-time {
+  font-size: 0.65rem;
+  color: #999;
+  text-align: center;
+}
+
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 250px;
+  color: #999;
+  gap: 1rem;
+}
+
+.no-data svg {
+  opacity: 0.5;
+}
+
+.no-data p {
+  margin: 0;
+  text-align: center;
+}

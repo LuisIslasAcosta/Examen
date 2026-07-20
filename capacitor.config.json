@@ -1,0 +1,22 @@
+{
+  "appId": "com.sportmonitor.app",
+  "appName": "SportMonitor",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": true,
+      "backgroundColor": "#1a1a2e",
+      "androidSplashResourceName": "splash",
+      "showSpinner": false,
+      "spinnerColor": "#4a90e2"
+    },
+    "StatusBar": {
+      "style": "dark",
+      "backgroundColor": "#1a1a2e"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SportMonitor</string>
+    <string name="title_activity_main">SportMonitor</string>
+    <string name="package_name">com.sportmonitor.app</string>
+    <string name="custom_url_scheme">com.sportmonitor.app</string>
+</resources>

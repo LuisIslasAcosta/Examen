@@ -1,247 +1,324 @@
 # SportMonitor - Sistema de Monitoreo Deportivo
 
-Sistema de monitoreo deportivo con aplicación web y aplicación wearable que permite la comunicación e intercambio de información en tiempo real mediante el uso de sensores, notificaciones y servicios de comunicación.
+---
+
+## ¿Qué es?
+
+Una aplicación que convierte tu celular Android en un smartwatch deportivo. Usa el acelerómetro para detectar pasos, calcular calorías y distancia recorrida en tiempo real. Incluye un dashboard web para visualizar las estadísticas y gestionar dispositivos.
+
+---
 
 ## Características
 
-### Aplicación Web (6 pantallas)
-1. **Dashboard Principal** - Visualización de estadísticas agregadas en tiempo real
-2. **Gestión de Dispositivos** - Registro y administración de wearables
-3. **Monitoreo en Tiempo Real** - Visualización de datos de sensores con gráficos
-4. **Gestión de Notificaciones** - Envío de notificaciones a dispositivos
-5. **Historial de Eventos** - Registro de actividades del sistema
-6. **Detalles del Dispositivo** - Información completa de cada wearable
+- **Detección de pasos** en tiempo real usando el acelerómetro del dispositivo
+- **Cálculo automático** de calorías quemadas y distancia en km
+- **Meta diaria** de 10,000 pasos con progreso visual circular
+- **Dashboard web** con actualización automática cada segundo
+- **Notificaciones push** desde web hacia wearable
+- **Modo offline** - funciona sin internet
+- **Sincronización bidireccional** entre wearable y web
+- **Múltiples dispositivos** - soporta varios wearables simultáneamente
+- **Historial de eventos** - registro completo de actividades
+- **Diseño responsivo** - adaptable a móviles, tablets y desktop
 
-### Aplicación Wearable (4 pantallas)
-1. **Dashboard/Inicio** - Pantalla principal con progreso circular y estadísticas
-2. **Sensores** - Visualización de datos de sensores en tiempo real
-3. **Notificaciones** - Recepción de notificaciones desde la web
-4. **Configuración** - Ajustes del dispositivo
+---
 
-## Sensores Utilizados
-- **Acelerómetro** - Detección de pasos mediante movimiento
-- **Frecuencia Cardíaca** - Estimación basada en actividad física
-- **Contador de Pasos** - Detección automática de pasos
-- **Cálculo de Calorías** - Basado en pasos realizados
-- **Distancia** - Cálculo basado en longitud de paso promedio
-- **Batería** - Nivel de batería del dispositivo
+## Tecnologías
 
-## Tecnologías Utilizadas
+### Core
+- **React 19.2.7** - Framework frontend
+- **React Router DOM 7.6.1** - Navegación entre pantallas
+- **Vite 8.1.5** - Build tool y dev server
+- **Lucide React 0.511.0** - Iconos
 
-- **React 19** - Framework frontend
-- **React Router DOM** - Navegación entre pantallas
-- **Lucide React** - Iconos
-- **Capacitor** - Build para Android
-- **Vite** - Build tool y dev server
+### Servicios nativos
+- **Capacitor 8.4.2** - Compilación nativa Android
+- **DeviceMotion API** - Detección de movimiento y pasos
+- **Battery API** - Nivel de batería del dispositivo
 
-## Instalación y Configuración
+### Estado y Comunicación
+- **Context API** - Estado global compartido
+- **React Hooks** - Gestión de estado local
 
-### Requisitos Previos
-- Node.js (v16 o superior)
+### Build
+- **Capacitor Android** - Generación de APK nativo
+
+---
+
+## Estructura del proyecto
+
+```
+examen/
+├── capacitor.config.json          # Configuración de Capacitor
+├── package.json                   # Dependencias del proyecto
+├── vite.config.js                 # Configuración de Vite
+├── README.md                      # Documentación
+├── INSTRUCCIONES_ANDROID.md       # Guía de Android Studio
+├── android/                        # Proyecto Android nativo
+│   ├── app/
+│   │   └── src/main/
+│   │       └── assets/
+│   │           └── public/         # Web assets compilados
+│   ├── build.gradle
+│   └── settings.gradle
+├── public/                         # Assets públicos
+│   ├── favicon.svg
+│   └── icons.svg
+└── src/
+    ├── App.jsx                     # Componente principal con selector de modo
+    ├── App.css                     # Estilos globales y responsivos
+    ├── index.css                   # Estilos base
+    ├── main.jsx                    # Punto de entrada
+    ├── context/
+    │   └── AppContext.jsx          # Estado global compartido
+    ├── services/
+    │   └── sensorService.js        # Lógica de detección de pasos
+    ├── components/
+    │   ├── web/                    # Modo dashboard web
+    │   │   ├── WebNavigation.jsx       # Barra lateral de navegación
+    │   │   ├── WebDashboard.jsx        # Dashboard principal
+    │   │   ├── DeviceManagement.jsx    # Gestión de dispositivos
+    │   │   ├── RealTimeMonitoring.jsx  # Monitoreo en tiempo real
+    │   │   ├── Notifications.jsx       # Gestión de notificaciones
+    │   │   ├── EventHistory.jsx        # Historial de eventos
+    │   │   └── DeviceDetails.jsx       # Detalles de dispositivo
+    │   └── wearable/               # Modo reloj inteligente
+    │       ├── WearableDashboard.jsx   # Dashboard principal
+    │       ├── WearableSensors.jsx     # Datos de sensores
+    │       ├── WearableNotifications.jsx # Notificaciones
+    │       └── WearableSettings.jsx    # Configuración
+    └── assets/
+```
+
+---
+
+## Instalación
+
+### Requisitos
+- Node.js 18+ 
 - npm o yarn
-- Android Studio (para build de Android)
-- Dispositivo Android para pruebas
+- Android Studio (para compilar APK)
+- Android 7.0+ (para modo wearable)
 
-### Pasos de Instalación
+### Pasos
 
-1. **Clonar el repositorio**
 ```bash
+# 1. Clonar repositorio
 git clone <url-del-repositorio>
 cd examen
-```
 
-2. **Instalar dependencias**
-```bash
+# 2. Instalar dependencias
 npm install
-```
 
-3. **Ejecutar en modo desarrollo (web)**
-```bash
+# 3. Ejecutar en modo desarrollo (web)
 npm run dev
-```
-Abre http://localhost:5174 en tu navegador
+# Abre http://localhost:5174 en tu navegador
 
-4. **Cambiar entre vistas**
-   - En la barra lateral, haz clic en "Cambiar a: Wearable" para ver la interfaz del reloj
-   - Haz clic en "Cambiar a: Web" para volver a la vista web
+# 4. Cambiar entre vistas
+# - En la barra lateral, click en "Cambiar a: Wearable"
+# - O desde el wearable, click en "Ver Web"
+```
+
+---
 
 ## Build para Android
 
 ### Configuración Inicial (solo una vez)
 
-1. **Instalar Capacitor** (ya instalado en este proyecto)
 ```bash
-npm install @capacitor/core @capacitor/cli @capacitor/android
-```
-
-2. **Inicializar Capacitor** (ya inicializado)
-```bash
+# 1. Inicializar Capacitor
 npx cap init SportMonitor com.sportmonitor.app
-```
 
-3. **Agregar plataforma Android** (ya agregada)
-```bash
+# 2. Agregar plataforma Android
 npx cap add android
 ```
 
-### Generar Build para Android
-
-1. **Construir la aplicación web**
-```bash
-npm run build
-```
-
-2. **Sincronizar con Capacitor**
-```bash
-npx cap sync android
-```
-
-3. **Abrir en Android Studio**
-```bash
-npx cap open android
-```
-
-O directamente compilar y ejecutar:
-```bash
-npx cap run android
-```
-
-Esto abrirá el proyecto de Android Studio. Desde ahí puedes:
-- Ejecutar la app en un emulador
-- Ejecutar la app en un dispositivo físico conectado por USB
-- Generar el APK para distribución
-
 ### Generar APK
 
+```bash
+# 1. Construir la aplicación web
+npm run build
+
+# 2. Sincronizar con Capacitor
+npx cap sync android
+
+# 3. Abrir en Android Studio
+npx cap open android
+
+# 4. En Android Studio:
+#    - Click en Run (triángulo verde)
+#    - Seleccionar emulador o dispositivo
+#    - La app se instalará automáticamente
+```
+
+### Generar APK de Producción
+
 En Android Studio:
-1. Ve a **Build** → **Build Bundle(s) / APK(s)** → **Build APK(s)**
-2. Espera a que se complete el build
-3. El APK se generará en: `android/app/build/outputs/apk/debug/app-debug.apk`
+1. **Build** → **Build Bundle(s) / APK(s)** → **Build APK(s)**
+2. El APK se generará en: `android/app/build/outputs/apk/debug/app-debug.apk`
 
-## Uso de la Aplicación
+---
 
-### En la Aplicación Web
+## Uso
 
-1. **Iniciar Monitoreo**
-   - Ve a cualquier pantalla
-   - Los datos se actualizan automáticamente cada 2 segundos
-   - En dispositivos móviles, los sensores reales detectarán tu movimiento
+### Modo Wearable (Android)
 
-2. **Registrar Dispositivos**
-   - Ve a "Dispositivos" en el menú lateral
-   - Haz clic en "Nuevo Dispositivo"
-   - Ingresa un nombre y registra
+1. **Instalar la app** en tu dispositivo Android
+2. **Conceder permisos** de actividad física cuando se soliciten
+3. **Seleccionar modo Wearable** (por defecto)
+4. **Presionar "Iniciar"** para comenzar la detección
+5. **Caminar con el celular** para detectar pasos
+6. **Ver estadísticas** en tiempo real:
+   - Pasos totales
+   - Calorías quemadas
+   - Distancia recorrida
+   - Progreso circular hacia meta de 10,000 pasos
 
-3. **Enviar Notificaciones**
-   - Ve a "Notificaciones" en el menú lateral
-   - Selecciona uno o varios dispositivos
-   - Escribe el mensaje y selecciona el tipo
-   - Haz clic en "Enviar Notificación"
+**Pantallas disponibles:**
+- **Dashboard**: Vista principal con métricas y progreso
+- **Sensores**: Datos del acelerómetro en vivo
+- **Notificaciones**: Historial de notificaciones recibidas
+- **Configuración**: Ajustes del dispositivo
 
-4. **Ver Historial**
-   - Ve a "Eventos" para ver todas las actividades del sistema
+**Navegación:**
+- Botones inferiores para cambiar entre pantallas
+- Botón "Ver Web" para cambiar a modo dashboard
 
-### En la Aplicación Wearable (Android)
+### Modo Web (Navegador)
 
-1. **Iniciar Seguimiento**
-   - En el dashboard, presiona el botón verde "Iniciar"
-   - La app comenzará a detectar tus pasos usando el acelerómetro
-   - Los datos se actualizan en tiempo real
+1. **Abrir** http://localhost:5174
+2. **Seleccionar modo Web** desde el botón en la barra lateral
+3. **Visualizar dashboard** con estadísticas en tiempo real
+4. **Gestionar dispositivos** wearables
+5. **Enviar notificaciones** a dispositivos
+6. **Ver historial** de eventos
 
-2. **Ver Sensores**
-   - Presiona el ícono de actividad en la barra inferior
-   - Visualiza todos los sensores en tiempo real
+**Pantallas disponibles:**
+- **Dashboard Principal**: Estadísticas agregadas
+- **Dispositivos**: Gestión de wearables
+- **Monitoreo**: Datos en tiempo real con gráficos
+- **Notificaciones**: Envío a dispositivos
+- **Eventos**: Historial completo
+- **Detalles**: Información de cada dispositivo
 
-3. **Recibir Notificaciones**
-   - Las notificaciones enviadas desde la web aparecerán aquí
-   - Se muestran con diferentes colores según el tipo
+**Navegación:**
+- Menú lateral con 6 opciones
+- En móviles: botón hamburguesa (☰) para abrir/cerrar menú
+- Botón "Cambiar a: Wearable" para cambiar de modo
 
-4. **Configuración**
-   - Ajusta el volumen, modo oscuro, vibración
-   - Ve información del dispositivo
+---
 
-## Sensores en Dispositivo Real
+## Sensores Utilizados
 
-La aplicación utiliza la API de DeviceMotion para detectar movimiento:
+### Acelerómetro (DeviceMotion API)
+- **Detección de pasos**: Analiza picos de aceleración
+- **Umbral**: 2.5 m/s²
+- **Frecuencia**: 1 Hz
+- **Precisión**: Alta (depende del dispositivo)
 
-- **Detección de Pasos**: Analiza la aceleración del dispositivo para contar pasos
-- **Frecuencia Cardíaca**: Se estima basándose en la intensidad de la actividad
-- **Calorías**: Calculadas basándose en el número de pasos
-- **Distancia**: Estimada según la longitud promedio de paso
+### Cálculos Derivados
+- **Calorías**: 0.04 kcal por paso
+- **Distancia**: 70cm por paso (promedio)
+- **Frecuencia cardíaca**: Estimada según intensidad de actividad
 
-### Permisos Requeridos en Android
+### Batería
+- **API nativa**: Battery Status API
+- **Actualización**: En tiempo real
 
-La aplicación requiere los siguientes permisos (configurados automáticamente):
-- `ACTIVITY_RECOGNITION` - Para detectar pasos y actividad física
-- `INTERNET` - Para comunicación (si se usa backend)
-- `VIBRATE` - Para notificaciones con vibración
-
-## Estructura del Proyecto
-
-```
-examen/
-├── src/
-│   ├── components/
-│   │   ├── web/                    # Componentes de la app web
-│   │   │   ├── WebDashboard.jsx
-│   │   │   ├── DeviceManagement.jsx
-│   │   │   ├── RealTimeMonitoring.jsx
-│   │   │   ├── Notifications.jsx
-│   │   │   ├── EventHistory.jsx
-│   │   │   ├── DeviceDetails.jsx
-│   │   │   └── WebNavigation.jsx
-│   │   └── wearable/               # Componentes de la app wearable
-│   │       ├── WearableDashboard.jsx
-│   │       ├── WearableSensors.jsx
-│   │       ├── WearableNotifications.jsx
-│   │       └── WearableSettings.jsx
-│   ├── context/
-│   │   └── AppContext.jsx          # Estado global
-│   ├── services/
-│   │   └── sensorService.js        # Servicio de sensores
-│   ├── App.jsx                     # Componente principal
-│   ├── App.css                     # Estilos globales
-│   └── index.css                   # Estilos base
-├── android/                         # Proyecto Android (generado)
-├── capacitor.config.json            # Configuración de Capacitor
-├── package.json
-└── vite.config.js
-```
+---
 
 ## Comunicación entre Aplicaciones
 
-Las aplicaciones se comunican mediante:
-- **Estado compartido** en tiempo real
-- **Notificaciones** push desde web a wearable
-- **Datos de sensores** sincronizados cada 2 segundos
-- **Eventos** registrados en el historial
+### Estado Compartido
+```javascript
+{
+  currentView: 'web' | 'wearable',
+  wearables: Array de dispositivos,
+  isTracking: boolean,
+  notifications: Array de notificaciones,
+  events: Array de eventos
+}
+```
 
-## Notas Importantes
+### Flujo de Datos
+1. **Wearable → Web**: Datos de sensores cada 1 segundo
+2. **Web → Wearable**: Notificaciones push
+3. **Sincronización**: Estado global compartido en tiempo real
 
-1. **Sensores Reales**: La detección de pasos funciona mejor con el dispositivo en movimiento real (caminando, corriendo)
+---
 
-2. **Modo Desarrollo**: En el navegador, los sensores simulados proporcionan datos de prueba. En Android, se usan los sensores reales
+## Permisos Android
 
-3. **Batería**: El nivel de batería se obtiene del sistema cuando está disponible
+```xml
+<uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.VIBRATE" />
+```
 
-4. **Multi-dispositivo**: La aplicación soporta múltiples wearables simultáneamente
+- **ACTIVITY_RECOGNITION**: Acceso al acelerómetro para detectar pasos
+- **INTERNET**: Comunicación entre dispositivos
+- **VIBRATE**: Notificaciones con vibración
 
-## Solución de Problemas
+---
 
-### Los sensores no funcionan en Android
-- Asegúrate de haber concedido los permisos de actividad física
-- Verifica que los sensores estén habilitados en el dispositivo
-- Revisa la consola de logs de Android Studio
+## Pruebas
 
-### El build falla
-- Asegúrate de tener Android Studio instalado
-- Verifica que el SDK de Android esté configurado correctamente
-- Ejecuta `npx cap sync android` después de cada cambio
+### Manuales
+- [x] Detección de pasos caminando
+- [x] Cálculo de calorías y distancia
+- [x] Actualización del dashboard web
+- [x] Navegación entre modos web/wearable
+- [x] Envío de notificaciones
+- [x] Registro de eventos
+- [x] Diseño responsivo en móviles
+- [x] Funcionamiento offline
 
-### Los datos no se actualizan
-- Verifica que el monitoreo esté activo (botón verde "Iniciar")
-- En la app web, los datos se actualizan automáticamente cada 2 segundos
-- En la app wearable, los sensores requieren movimiento real
+### Datos de Prueba
+- Caminar 100 pasos: ~4 kcal, ~0.07 km
+- Caminar 1,000 pasos: ~40 kcal, ~0.7 km
+- Caminar 10,000 pasos: ~400 kcal, ~7 km
+
+---
+
+## Troubleshooting
+
+**La app no detecta pasos**
+- Verificar permisos de actividad física concedidos
+- Probar caminando a diferente velocidad
+- Verificar que el sensor del teléfono funcione correctamente
+- Revisar logs en Android Studio (Logcat)
+
+**El dashboard no se actualiza**
+- Verificar que el monitoreo esté activo (botón verde "Iniciar")
+- En móvil: los datos se actualizan cada 1 segundo
+- En web: los datos se actualizan cada 1 segundo
+
+**Error al compilar Android**
+- Verificar Android Studio instalado
+- Actualizar SDK de Android a API 30+
+- Ejecutar: `npx cap sync android`
+- Limpiar proyecto: `cd android && ./gradlew clean`
+
+**La barra lateral no se cierra en móvil**
+- Click en el área oscura (overlay) fuera del menú
+- O selecciona una opción del menú
+
+---
+
+## Mejoras Futuras
+
+- [ ] Autenticación de usuarios
+- [ ] GPS para distancia precisa
+- [ ] Gráficos de historial de actividad
+- [ ] Comparativas entre usuarios
+- [ ] Exportar datos a CSV/PDF
+- [ ] Ritmo cardíaco (si el dispositivo lo soporta)
+- [ ] Modo oscuro/claro automático
+- [ ] Integración con redes sociales
+- [ ] Backend con base de datos
+- [ ] Notificaciones push reales (Firebase)
+
+---
 
 ## Autor
 
@@ -249,5 +326,10 @@ Desarrollado para el examen de Sistemas de Monitoreo Deportivo
 
 ## Licencia
 
-Este proyecto es de uso académico.#   E x a m e n  
- 
+Este proyecto es de uso académico.
+
+---
+
+**Versión:** 1.0.0
+
+**Última actualización:** Noviembre 2024

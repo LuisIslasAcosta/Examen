@@ -1,0 +1,261 @@
+.notifications-page {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  color: #1a1a2e;
+  margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+  color: #666;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.notifications-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .notifications-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.send-notification, .recent-notifications {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.send-notification h2, .recent-notifications h2 {
+  margin: 0 0 1.5rem 0;
+  color: #1a1a2e;
+  font-size: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #666;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.device-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.device-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.device-checkbox:hover {
+  border-color: #4a90e2;
+  background: #f5f9ff;
+}
+
+.device-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.device-checkbox svg {
+  color: #4a90e2;
+}
+
+.type-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.type-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.type-btn:hover {
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+.type-btn.selected {
+  background: #4a90e2;
+  color: white;
+  border-color: #4a90e2;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.send-btn {
+  width: 100%;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+.send-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid;
+  background: #f9f9f9;
+  transition: transform 0.3s;
+}
+
+.notification-item:hover {
+  transform: translateX(4px);
+}
+
+.notification-item.info {
+  border-left-color: #2196f3;
+  background: #e3f2fd;
+}
+
+.notification-item.success {
+  border-left-color: #4caf50;
+  background: #e8f5e9;
+}
+
+.notification-item.warning {
+  border-left-color: #ff9800;
+  background: #fff3e0;
+}
+
+.notification-item.error {
+  border-left-color: #f44336;
+  background: #ffebee;
+}
+
+.notification-icon {
+  flex-shrink: 0;
+}
+
+.notification-item.info .notification-icon {
+  color: #2196f3;
+}
+
+.notification-item.success .notification-icon {
+  color: #4caf50;
+}
+
+.notification-item.warning .notification-icon {
+  color: #ff9800;
+}
+
+.notification-item.error .notification-icon {
+  color: #f44336;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-content p {
+  margin: 0 0 0.5rem 0;
+  color: #1a1a2e;
+  font-size: 0.95rem;
+}
+
+.notification-time {
+  font-size: 0.75rem;
+  color: #999;
+}
+
+.no-notifications {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  color: #999;
+  gap: 1rem;
+}
+
+.no-notifications svg {
+  opacity: 0.5;
+}
+
+.no-notifications p {
+  margin: 0;
+  text-align: center;
+}
