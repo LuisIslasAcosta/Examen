@@ -320,16 +320,4 @@ En Android Studio:
 
 ---
 
-## Autor
-
-Desarrollado para el examen de Sistemas de Monitoreo Deportivo
-
-## Licencia
-
-Este proyecto es de uso académico.
-
----
-
 **Versión:** 1.0.0
-
-**Última actualización:** Noviembre 2024
